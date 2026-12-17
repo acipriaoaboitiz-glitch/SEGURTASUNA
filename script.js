@@ -221,6 +221,98 @@ const threats = {
     ],
     protect: 'Ez ireki iturri ezezagunetako eranskinik, eguneratu sistema eta aplikazioak, eta egin segurtasun-kopiak gailutik bereizita.'
   },
+  cookieak: {
+    number: '14', name: 'Cookieak', category: 'Datu pertsonalen jarraipena', color: 'coral',
+    image: 'images/secure-workspace.jpg', imageAlt: 'Webgune seguru batean erabiltzaileak cookie-ak kudeatzen',
+    short: 'Webguneek nabigatzailean gordetzen dituzten fitxategi txikiak.',
+    definition: 'Cookieak webgune batek erabiltzailearen nabigatzailean gordetzen dituen fitxategi txikiak dira. Hizkuntza, saioa, erosketa-saskia edo jarduera gogoratzeko erabiltzen dira. Cookie analitikoek edo publizitateek erabiltzailearen jarduera identifikatu dezakete.',
+    sourceUrl: 'https://www.aepd.es/es/temas/cookies', sourceLabel: 'AEPD',
+    caseYear: 'ADIBIDEA', caseTitle: 'Online-denda eta cookieak',
+    caseText: 'Online-denda batek analisi-cookieak erabiltzen ditu erabiltzailea informatu edo baimenik eskatu gabe.',
+    realExample: 'Online-denda batek erabiltzailearen hizkuntza eta erosketa-saskia gordetzen ditu cookieen bidez.',
+    characteristics: ['Nabigatzailean gordetzen dira', 'Lehentasunak edo jarduera gogoratu ditzakete', 'Batzuk baimen esplizitua behar dute'],
+    works: ['Webguneak cookie bat sortzen du.', 'Nabigatzaileak fitxategia gordetzen du.', 'Bisita berrietan informazioa webgunera bidali edo irakur daiteke.'],
+    signs: ['Cookie-pribatutasun-leihoa agertzea', 'Jarduera edo iragarki pertsonalizatuak', 'Nabigatzailean gordetako cookieak'],
+    securityImpacts: [
+      { name: 'Konfidentzialtasuna', explanation: 'Datuak baimenik gabe tratatuz gero, erabiltzailaren nabigazio-ohiturak eskuratu daitezke.' },
+      { name: 'Autentifikazioa', explanation: 'Saio-cookieek erabiltzailearen saioa mantentzen dute eta behar bezala babestu behar dira.' }
+    ],
+    protect: 'Webguneak informazio argia eman eta baimena eskatu behar du. Erabiltzaileak cookieak ukatu eta nabigatzailearen konfigurazioan ezabatu ditzake.'
+  },
+  'datu-pertsonalak': {
+    number: '15', name: 'Datu pertsonalak', category: 'Pribatutasunaren oinarria', color: 'lime',
+    image: 'images/data-center.jpg', imageAlt: 'Datu pertsonalak kudeatzen diren zerbitzariak',
+    short: 'Pertsona bat identifikatzeko edo identifikatzeko aukera ematen duten datuak.',
+    definition: 'Datu pertsonalak pertsona fisiko identifikatu edo identifikatu daitekeen bati buruzko edozein informazio dira. Izena, NAN zenbakia, helbidea, posta elektronikoa edo identifikatzaile elektronikoak bezalako datuak barne hartzen dituzte.',
+    sourceUrl: 'https://www.aepd.es/es/derechos-y-deberes/conozca-sus-derechos/datos-personales', sourceLabel: 'AEPD',
+    caseYear: 'ADIBIDEA', caseTitle: 'Ikastetxeko datu-basea',
+    caseText: 'Ikastetxe batek ikasleen izenak, helbideak, notak eta telefonozko datuak gordetzen ditu administrazio-sistema batean.',
+    realExample: 'Online-denda batek bezeroaren izena, helbidea eta ordainketa-datuak gordetzen ditu entrega eta fakturazioetarako.',
+    characteristics: ['Pertsona identifikatu dezakete', 'Ohikoak edo bereziak izan daitezke', 'Beharrezko helburua eta oinarri juridikoa izan behar dute'],
+    works: ['Enpresa edo erakundeak datuak bildu edo jasotzen ditu.', 'Helburu zehatza duen tratamenduaren oinarri juridikoa egiaztatzen da.', 'Datuak babestu, behar adina denbora gorde eta interesdunari eskubideak bermatzen zaizkio.'],
+    signs: ['Pribatutasun-informazioa ez egotea', 'Datuak baimenik gabe erabiltzea', 'Datuak luzeegi edo helbururik gabe gordetzea'],
+    securityImpacts: [
+      { name: 'Konfidentzialtasuna', explanation: 'Datu pertsonalak baimenik gabeko pertsonengana iristea saihestu behar da.' },
+      { name: 'Osotasuna', explanation: 'Datuak osorik eta zuzenak mantendu behar dira.' },
+      { name: 'Erabilgarritasuna', explanation: 'Interesdunak eta tratamenduaren arduradunak datuak behar dutenean eskura izan behar dituzte.' }
+    ],
+    protect: 'Jaso beharrezko datuak bakarrik, mugatu sarbidea, enkriptatu informazioa eta ezabatu datuak helburua bete ondoren.'
+  },
+  'datu-ihesa': {
+    number: '16', name: 'Datu-ihesa', category: 'Segurtasun-urraketa', color: 'blue',
+    image: 'images/data-center.jpg', imageAlt: 'Datu-base batean segurtasun-informeak',
+    short: 'Datuak baimenik gabe eskuragarri, aldatuz edo publiko bihurtzea.',
+    definition: 'Datu-ihesa segurtasun-gertaera bat da, datuak baimenik gabe eskuratu, publikatu edo aldatu direnean gertatzen dena. Pasahitz ahulen, konfigurazio okerren, malwarearen edo giza akatsen ondorioz gerta daiteke.',
+    sourceUrl: 'https://www.aepd.es/es/derechos-y-deberes/conozca-sus-derechos/violaciones-de-seguridad', sourceLabel: 'AEPD',
+    caseYear: 'ADIBIDEA', caseTitle: 'Bezero-datuen lapurreta',
+    caseText: 'Webguneko datu-basea gaizki konfiguratu da eta bezeroaren izenak, helbideak eta posta elektronikoko datuak eskuratu dira.',
+    realExample: 'Enpresa bateko langileak bere posta elektronikoaren kredentzialak lapurtzen baditu, erasotzaileak bezeroen datu-base batera sar daiteke.',
+    characteristics: ['Baimenik gabeko sarbidea suposa dezake', 'Datuak publikatu edo lapur daitezke', 'Behartuta dago jakinarazpena eta ikerketa'],
+    works: ['Sisteman ahultasun, kredentzial edo konfigurazio-arazo bat dago.', 'Erasotzaileak datuak eskuratu edo aldatzen ditu.', 'Enpresak gertaera mugatu, ikertu eta, beharrezkoa bada, eskudunari eta kaltetuei jakinarazten die.'],
+    signs: ['Datuak publikatuak edo erosiak agertzea', 'Sarbide edo login arraroak', 'Fitxategiak galduta edo aldatuta'],
+    securityImpacts: [
+      { name: 'Konfidentzialtasuna', explanation: 'Datu pribatuak baimenik gabeko pertsonen eskura iritsi daitezke.' },
+      { name: 'Osotasuna', explanation: 'Datuak aldatu edo ezabatu daitezke.' },
+      { name: 'Erabilgarritasuna', explanation: 'Ihesaren ondorioz zerbitzua eten edo datuak erabilezin bihur daitezke.' }
+    ],
+    protect: 'Ihesa aztertu, pasahitzak berritu, sarbideak mugatu, akatsa konpondu eta arriskuaren arabera AEPDri eta kaltetuei jakinarazi.'
+  },
+  konfidentzialtasuna: {
+    number: '17', name: 'Konfidentzialtasuna', category: 'Segurtasunaren oinarrizko printzipioa', color: 'dark',
+    image: 'images/secure-workspace.jpg', imageAlt: 'Informazio pribatua duen lan-ingurune segurua',
+    short: 'Informazioa baimendutako pertsonen eskura soilik iristea.',
+    definition: 'Konfidentzialtasunak informazioak baimena duen pertsona edo sistema esklusiboki irakurtzea edo eskuratzea ziurtatzen du. Pasahitzak, enkriptatzea, sarbide-baimenak eta rolak erabiltzen dira babesa lortzeko.',
+    sourceUrl: 'https://www.incibe.es/ciudadania/tematicas', sourceLabel: 'INCIBE',
+    caseYear: 'ADIBIDEA', caseTitle: 'Klinikako osasun-datuak',
+    caseText: 'Klinika bateko langile batek pazientearen osasun-datuak bere posta pertsonalera bidaltzen ditu baimenik gabe.',
+    realExample: 'Sendagileak pazientearen erregistro medikoa bere kontu profesionalaren bidez soilik kontsulta dezake.',
+    characteristics: ['Sarbidea baimendutakoei mugatzen die', 'Identifikazio eta autentifikazioa behar du', 'Enkriptatzearen bidez babestuta egon daiteke'],
+    works: ['Erabiltzailea identifikatu eta autentifikatzen da.', 'Sistemak rolaren arabera sarbidea baimentzen du.', 'Datuak enkriptatzen dira behar izanez gero.'],
+    signs: ['Baimenik gabeko fitxategiak irekitzea', 'Informazio pribatua kanpo-kontuetara bidaltzea', 'Sarbide-neurri urratuak'],
+    securityImpacts: [
+      { name: 'Konfidentzialtasuna', explanation: 'Printzipio hau berez da datuen ezagutzaren sarbidea baimendutako pertsonetara mugatzea.' },
+      { name: 'Autentifikazioa', explanation: 'Erabiltzailearen identitatea egiaztatuta, sistemak zer ikusi edo aldatu dezakeen erabakitzen du.' }
+    ],
+    protect: 'Gutxieneko baimenak aplikatu, enkriptazioa erabili, kanpoko helbideak mugatu eta langileei pribatutasunaren gaineko prestakuntza eman.'
+  },
+  erabilgarritasuna: {
+    number: '18', name: 'Erabilgarritasuna', category: 'Segurtasunaren oinarrizko printzipioa', color: 'yellow',
+    image: 'images/circuit-board.jpg', imageAlt: 'Zerbitzu digitalen azpiegitura eta sareak',
+    short: 'Sistema eta informazioa baimendutako erabiltzaileak behar duenean erabili ahal izatea.',
+    definition: 'Erabilgarritasunak informazio-sistema edo zerbitzuak baimendutako erabiltzaileek behar dutenean erabili ahal izatea ziurtatzen du. Matxura, kalte, sare-arazo edo DDoS erasoek erabilgarritasuna ahul dezakete.',
+    sourceUrl: 'https://www.iso.org/standard/27001', sourceLabel: 'ISO / IEC 27001',
+    caseYear: 'ADIBIDEA', caseTitle: 'Online-denda eta DDoS erasoa',
+    caseText: 'Denaialo-eraso baten ondorioz online-dendaren webgunea behar bezala erabili ezin da eta bezeroek ezin dituzte erosiak egin.',
+    realExample: 'Administrazio publiko baten webgunea dokumentuak aurkezteko erabiltzen da; martxan egon behar du ordutegiaren barruan.',
+    characteristics: ['Zerbitzua premiaz egon behar da', 'Sare eta sistema-egonkortasuna behar du', 'Babeskopia eta erresilientzia behar dira'],
+    works: ['Sistema edo zerbitzuak trafikoa eta erabiltzaileak onartzen ditu.', 'Gertaera edo eraso batek funtzionamendua oztopatzen du.', 'Erreserba-sistemek, babeskopiak eta monitoreoak zerbitzua berreskuratu edo mantentzen dute.'],
+    signs: ['Webgunea astiro edo erabilezin', 'Sareko trafiko gehiegizkoa', 'Zerbitzari edo aplikazioen etengabeko erroreak'],
+    securityImpacts: [
+      { name: 'Erabilgarritasuna', explanation: 'Printzipio hau zerbitzuaren etengabeko egoeran eta baimendutako erabiltzaileentzako irisgarritasunean oinarritzen da.' },
+      { name: 'Erresilientzia', explanation: 'Babeskopia eta redundantziak zerbitzua berriro martxan jartzea errazten dute.' }
+    ],
+    protect: 'Babeskopiak, trafikoaren iragazketak, redundantzioa, monitorizazioa eta gertaerei erantzuteko plana ezarri.'
+  },
   'atzeko-ate-unitatea': {
     number: '12', name: 'Atzeko ateak', category: 'Sarbide ezkutua', color: 'dark',
     image: 'images/circuit-board.jpg', imageAlt: 'Osagai elektronikoak dituen zirkuitu-plaka',
