@@ -21,7 +21,7 @@
   });
 
   /* ---------- Reveal on scroll, staggered inside each group ---------- */
-  const revealed = document.querySelectorAll('.hero h1, .hero-copy > p, .concept-index > div, .section-heading, .threat-card, .unit-extra, .unit-reflection, .photo-card, .habits-panel, .habit, .detail-title, .definition-photo, .unit-stops, .definition-block, .detail-case, .info-card, .security-properties > div, .security-property-list > div, .protect-banner, .real-example-panel');
+  const revealed = document.querySelectorAll('.hero h1, .hero-copy > p, .index-heading, .concept-index > div, .section-heading, .threat-card, .unit-extra, .unit-reflection, .habits-panel, .habit, .detail-title, .definition-photo, .unit-stops, .definition-block, .detail-case, .info-card, .security-properties > div, .security-property-list > div, .protect-banner, .real-example-panel');
   const reveal = new IntersectionObserver(entries => {
     entries.filter(entry => entry.isIntersecting || entry.boundingClientRect.top < 0).forEach((entry, i) => {
       entry.target.style.setProperty('--delay', `${Math.min(i, 5) * 90}ms`);
@@ -58,9 +58,9 @@
       card.addEventListener('pointerleave', () => ['--rx', '--ry'].forEach(name => card.style.removeProperty(name)));
     }
     // The photo that was clicked grows into the photo of the next page.
-    card.addEventListener('click', () => { card.querySelector('.card-photo').style.viewTransitionName = 'photo'; });
+    card.addEventListener('click', () => { card.querySelector('.scene').style.viewTransitionName = 'photo'; });
   });
-  window.addEventListener('pageshow', () => document.querySelectorAll('.card-photo').forEach(photo => { photo.style.viewTransitionName = ''; }));
+  window.addEventListener('pageshow', () => document.querySelectorAll('.threat-card .scene').forEach(photo => { photo.style.viewTransitionName = ''; }));
 
   /* ---------- Globe: every concept is a node, attacks travel between them ---------- */
   const canvas = document.querySelector('#globe');
@@ -88,7 +88,7 @@
       const label = document.createElement('a');
       label.className = 'globe-label';
       label.href = link.href;
-      label.textContent = link.textContent;
+      label.textContent = link.lastChild.textContent;
       label.tabIndex = -1;
       label.setAttribute('aria-hidden', 'true');
       hero.append(label);

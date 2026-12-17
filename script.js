@@ -441,7 +441,7 @@ if (detail) {
         <a class="back-link" href="index.html">MEHATXUEN MAPARA ITZULI</a>
         <p class="eyebrow">${threat.number} / ${threat.category}</p><h1 style="--longest:${Math.max(...threat.name.split(/[ -]/).map(word => word.length))}">${threat.name}</h1><p>${threat.short}</p>
       </div>
-      <figure class="definition-photo"><img src="${threat.image}" alt="${threat.imageAlt}" decoding="async"><figcaption>${threat.number} / ${threat.category} · Irudiaren jatorria egiaztatu behar da</figcaption></figure>
+      <figure class="definition-photo">${unit ? `<svg class="scene" data-scene="${currentKey}" role="img" aria-label="${threat.short}"></svg>` : `<img src="${threat.image}" alt="${threat.imageAlt}" decoding="async">`}</figure>
     </section>
     ${unit ? `<nav class="unit-stops section-wrap" aria-label="${unit.name}"><ol>${unit.stops.map(stop => `<li><a href="detail.html?term=${stop}"${stop === currentKey ? ' aria-current="page"' : ''}>${threats[stop].name}</a></li>`).join('')}</ol></nav>` : ''}
     <section class="detail-grid section-wrap">
