@@ -9,6 +9,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&family=Inter:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="styles.css">
+  <link rel="expect" href="#app" blocking="render">
+  <script>document.documentElement.classList.add('js')</script>
 </head>
 <body class="home-page">
   <header class="site-header">
@@ -49,7 +51,7 @@
         <h1>Ezagutu<br><em>mehatxuak.</em></h1>
         <p class="hero-intro">Banakako lan ebaluagarri honetan, ikasturtean zehar Informatika Segurtasunean landutako edukiak bildu ditut. Sakatu txartel batean, aztertu iturriak eta hausnartu zure gailuak babesteko moduei buruz.</p>
       </div>
-      <img class="hero-photo" src="images/cybersecurity-hero.jpg" alt="Argi urdinezko zirkuitu elektroniko baten xehetasuna" fetchpriority="high">
+      <canvas id="globe" aria-hidden="true"></canvas>
     </section>
 
     <nav class="concept-index section-wrap" aria-label="Mehatxuen mapa">
@@ -351,5 +353,6 @@
   </main>
   <footer class="site-footer section-wrap"><span>SEGURTASUN MAPA / 2026</span><span>Ezagutza da zure lehen defentsa.</span></footer>
   <script src="script.js"></script>
+  <script id="app" src="motion.js" onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>
