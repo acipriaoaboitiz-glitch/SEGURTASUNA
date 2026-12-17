@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="UD0: zibersegurtasuneko mehatxuak, gelako jarduerak eta hausnarketak euskaraz.">
   <title>UD0 | Segurtasun mapa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700&display=swap">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body class="home-page">
@@ -45,21 +48,50 @@
         <p class="eyebrow">UD0 / SEGURTASUN ETA ERABILGARRITASUN HANDIKO WEBGUNEA</p>
         <h1>Ezagutu<br><em>mehatxuak.</em></h1>
         <p class="hero-intro">Banakako lan ebaluagarri honetan, ikasturtean zehar Informatika Segurtasunean landutako edukiak bildu ditut. Sakatu txartel batean, aztertu iturriak eta hausnartu zure gailuak babesteko moduei buruz.</p>
+        <a class="board unit-1" id="board" href="detail.html?term=phisinga">
+          <svg class="picto" aria-hidden="true"><use href="#i-phisinga" /></svg>
+          <span class="board-text"><span class="board-number">01</span><strong>Phishinga</strong><span class="board-short">Engainu bidezko datu-lapurreta</span></span>
+        </a>
       </div>
       <div class="hero-visual">
-        <img src="images/cybersecurity-hero.jpg" alt="Argi urdinezko zirkuitu elektroniko baten xehetasuna" fetchpriority="high">
-        <div class="hero-console" aria-label="Sistemaren egoera">
-          <p>SEGURTASUN SAREA</p>
-          <strong>09 NODO AKTIBO</strong>
-          <span>SISTEMA / EGONKOR</span>
-          <span>SEINALEA / DETEKTATUTA</span>
-          <span>ESPAZIO DIGITALA / IREKIA</span>
-        </div>
+        <svg class="threat-map" viewBox="0 0 560 672" role="group" aria-label="Mehatxuen mapa">
+          <path class="map-line unit-1" d="M40 28V325L90 375H580" />
+          <path class="map-line unit-2" d="M320 28V295L265 350H-20" />
+          <path class="map-line unit-3" d="M580 322H108L40 390V594" />
+          <path class="map-line unit-4" d="M580 190H460L400 250V315L320 395V640" />
+          <g class="train train-1" aria-hidden="true"><rect x="-19" y="-9" width="38" height="18" rx="5" /><path d="M-12 0h6M-3 0h6M6 0h6" /></g>
+          <g class="train train-2" aria-hidden="true"><rect x="-19" y="-9" width="38" height="18" rx="5" /><path d="M-12 0h6M-3 0h6M6 0h6" /></g>
+          <g class="train train-3" aria-hidden="true"><rect x="-19" y="-9" width="38" height="18" rx="5" /><path d="M-12 0h6M-3 0h6M6 0h6" /></g>
+          <g class="train train-4" aria-hidden="true"><rect x="-19" y="-9" width="38" height="18" rx="5" /><path d="M-12 0h6M-3 0h6M6 0h6" /></g>
+          <g class="unit-1" aria-hidden="true"><rect class="map-badge" x="22" y="12" width="114" height="32" rx="4" /><text class="map-badge-text" x="79" y="34" text-anchor="middle">1. unitatea</text></g>
+          <a class="map-stop unit-1" href="detail.html?term=phisinga"><rect x="20" y="47" width="240" height="46" /><circle cx="40" cy="70" r="10" /><text x="63" y="77">Phishinga</text></a>
+          <a class="map-stop unit-1" href="detail.html?term=biren-erasoa"><rect x="20" y="93" width="240" height="46" /><circle cx="40" cy="116" r="10" /><text x="63" y="123">Indar gordineko erasoa</text></a>
+          <a class="map-stop unit-1" href="detail.html?term=troiarra"><rect x="20" y="139" width="240" height="46" /><circle cx="40" cy="162" r="10" /><text x="63" y="169">Troiarra</text></a>
+          <a class="map-stop unit-1" href="detail.html?term=backdoorsak"><rect x="20" y="185" width="240" height="46" /><circle cx="40" cy="208" r="10" /><text x="63" y="215">Backdoorsak</text></a>
+          <a class="map-stop unit-1" href="detail.html?term=spywarea"><rect x="20" y="231" width="240" height="46" /><circle cx="40" cy="254" r="10" /><text x="63" y="261">Spywarea</text></a>
+          <a class="map-stop unit-1" href="detail.html?term=stealerrak"><rect x="20" y="277" width="240" height="46" /><circle cx="40" cy="300" r="10" /><text x="63" y="307">Stealerrak</text></a>
+          <g class="unit-2" aria-hidden="true"><rect class="map-badge" x="302" y="12" width="114" height="32" rx="4" /><text class="map-badge-text" x="359" y="34" text-anchor="middle">2. unitatea</text></g>
+          <a class="map-stop unit-2" href="detail.html?term=koobface"><rect x="300" y="47" width="240" height="46" /><circle cx="320" cy="70" r="10" /><text x="343" y="77">Koobface</text></a>
+          <a class="map-stop unit-2" href="detail.html?term=botnet"><rect x="300" y="93" width="240" height="46" /><circle cx="320" cy="116" r="10" /><text x="343" y="123">Botnet</text></a>
+          <a class="map-stop unit-2" href="detail.html?term=indar-gordineko-erasoa"><rect x="300" y="139" width="240" height="46" /><circle cx="320" cy="162" r="10" /><text x="343" y="169">Indar gordineko erasoa</text></a>
+          <g class="unit-3" aria-hidden="true"><rect class="map-badge" x="22" y="396" width="114" height="32" rx="4" /><text class="map-badge-text" x="79" y="418" text-anchor="middle">3. unitatea</text></g>
+          <a class="map-stop unit-3" href="detail.html?term=mamuak"><rect x="20" y="433" width="240" height="46" /><circle cx="40" cy="456" r="10" /><text x="63" y="463">Mamuak</text></a>
+          <a class="map-stop unit-3" href="detail.html?term=harrak"><rect x="20" y="479" width="240" height="46" /><circle cx="40" cy="502" r="10" /><text x="63" y="509">Harrak</text></a>
+          <a class="map-stop unit-3" href="detail.html?term=notpetya"><rect x="20" y="525" width="240" height="46" /><circle cx="40" cy="548" r="10" /><text x="63" y="555">NotPetya</text></a>
+          <a class="map-stop unit-3" href="detail.html?term=stuxnet"><rect x="20" y="571" width="240" height="46" /><circle cx="40" cy="594" r="10" /><text x="63" y="601">Stuxnet</text></a>
+          <g class="unit-4" aria-hidden="true"><rect class="map-badge" x="302" y="396" width="130" height="32" rx="4" /><text class="map-badge-text" x="367" y="418" text-anchor="middle">2. ebaluazioa</text></g>
+          <a class="map-stop unit-4" href="detail.html?term=cookieak"><rect x="300" y="433" width="240" height="46" /><circle cx="320" cy="456" r="10" /><text x="343" y="463">Cookieak</text></a>
+          <a class="map-stop unit-4" href="detail.html?term=datu-pertsonalak"><rect x="300" y="479" width="240" height="46" /><circle cx="320" cy="502" r="10" /><text x="343" y="509">Datu pertsonalak</text></a>
+          <a class="map-stop unit-4" href="detail.html?term=datu-ihesa"><rect x="300" y="525" width="240" height="46" /><circle cx="320" cy="548" r="10" /><text x="343" y="555">Datu-ihesa</text></a>
+          <a class="map-stop unit-4" href="detail.html?term=konfidentzialtasuna"><rect x="300" y="571" width="240" height="46" /><circle cx="320" cy="594" r="10" /><text x="343" y="601">Konfidentzialtasuna</text></a>
+          <a class="map-stop unit-4" href="detail.html?term=erabilgarritasuna"><rect x="300" y="617" width="240" height="46" /><circle cx="320" cy="640" r="10" /><text x="343" y="647">Erabilgarritasuna</text></a>
+        </svg>
       </div>
     </section>
 
-    <section class="threats section-wrap" aria-labelledby="mehatxuak-title">
-      <div class="section-heading">
+    <section class="threats section-wrap unit-1" aria-labelledby="mehatxuak-title">
+      <div class="section-heading unit-heading">
+        <svg class="picto unit-picto" aria-hidden="true"><use href="#i-troiarra" /></svg>
         <div>
           <p class="eyebrow">1. EBALUAZIOA / 01. UNITATEA</p>
           <h2 id="mehatxuak-title">Sei arrisku ezagun,<br><span>ikuspegi bakarrean.</span></h2>
@@ -68,31 +100,37 @@
       </div>
       <div class="threat-grid">
         <a class="threat-card card-coral" href="detail.html?term=phisinga">
+          <span class="card-picto"><svg class="picto" aria-hidden="true"><use href="#i-phisinga" /></svg></span>
           <span class="card-number">01</span>
           <h3>Phishinga</h3><p>Engainu bidezko datu-lapurreta</p>
           <span class="learn-more">EZAGUTU</span>
         </a>
         <a class="threat-card card-lime" href="detail.html?term=biren-erasoa">
+          <span class="card-picto"><svg class="picto" aria-hidden="true"><use href="#i-biren-erasoa" /></svg></span>
           <span class="card-number">02</span>
           <h3>Indar gordineko erasoa</h3><p>Pasahitzen saiakera sistematikoa</p>
           <span class="learn-more">EZAGUTU</span>
         </a>
         <a class="threat-card card-blue" href="detail.html?term=troiarra">
+          <span class="card-picto"><svg class="picto" aria-hidden="true"><use href="#i-troiarra" /></svg></span>
           <span class="card-number">03</span>
           <h3>Troiarra</h3><p>Itxura faltsuko malwarea</p>
           <span class="learn-more">EZAGUTU</span>
         </a>
         <a class="threat-card card-dark" href="detail.html?term=backdoorsak">
+          <span class="card-picto"><svg class="picto" aria-hidden="true"><use href="#i-backdoorsak" /></svg></span>
           <span class="card-number">04</span>
           <h3>Backdoorsak</h3><p>Sarbide ezkutuak sisteman</p>
           <span class="learn-more">EZAGUTU</span>
         </a>
         <a class="threat-card card-yellow" href="detail.html?term=spywarea">
+          <span class="card-picto"><svg class="picto" aria-hidden="true"><use href="#i-spywarea" /></svg></span>
           <span class="card-number">05</span>
           <h3>Spywarea</h3><p>Zure jardueraren zaintza isila</p>
           <span class="learn-more">EZAGUTU</span>
         </a>
         <a class="threat-card card-violet" href="detail.html?term=stealerrak">
+          <span class="card-picto"><svg class="picto" aria-hidden="true"><use href="#i-stealerrak" /></svg></span>
           <span class="card-number">06</span>
           <h3>Stealerrak</h3><p>Nabigatzaileko datuen lapurreta</p>
           <span class="learn-more">EZAGUTU</span>
@@ -105,16 +143,17 @@
           <p>Phishing-mezu batek erabiltzailearen konfiantza bilatzen du; troiar batek, berriz, programa erabilgarri baten itxura har dezake. Horregatik, bidaltzailea eta deskargaren jatorria egiaztatzea lehen defentsa da, eta eguneratzeek softwareko akats ezagunak zuzentzen dituzte.</p>
           <p class="extra-source">Iturriak: <a href="https://www.malwarebytes.com/phishing" target="_blank" rel="noopener noreferrer">Phishing</a> · <a href="https://www.malwarebytes.com/trojan" target="_blank" rel="noopener noreferrer">Troiarrak</a></p>
         </article>
-      </div>
       <aside class="unit-reflection">
         <p class="eyebrow">01 / HAUSNARKETA</p>
         <h3>Non hasten da arriskua?</h3>
         <p>Mehatxu askok konfiantza edo presazko erabakiak baliatzen dituzte, baina ez da nahikoa erabiltzaileari ardura guztia egoztea: eguneratzeek eta kontu-babesek ere garrantzia dute. Zein ohitura aldatzeak emango lizuke babes handiena, eta zergatik?</p>
       </aside>
+      </div>
     </section>
 
-    <section class="threats section-wrap" aria-labelledby="beste-mehatxuak-title">
-      <div class="section-heading">
+    <section class="threats section-wrap unit-2" aria-labelledby="beste-mehatxuak-title">
+      <div class="section-heading unit-heading">
+        <svg class="picto unit-picto" aria-hidden="true"><use href="#i-botnet" /></svg>
         <div>
           <p class="eyebrow">1. EBALUAZIOA / 02. UNITATEA</p>
           <h2 id="beste-mehatxuak-title">Beste hiru mehatxu,<br><span>ezagutu eta ulertu.</span></h2>
@@ -123,16 +162,19 @@
       </div>
       <div class="threat-grid">
         <a class="threat-card card-coral" href="detail.html?term=koobface">
+          <span class="card-picto"><svg class="picto" aria-hidden="true"><use href="#i-koobface" /></svg></span>
           <span class="card-number">07</span>
           <h3>Koobface</h3><p>Sare sozialen bidez zabaltzen den harra</p>
           <span class="learn-more">EZAGUTU</span>
         </a>
         <a class="threat-card card-blue" href="detail.html?term=botnet">
+          <span class="card-picto"><svg class="picto" aria-hidden="true"><use href="#i-botnet" /></svg></span>
           <span class="card-number">08</span>
           <h3>Botnet</h3><p>Urrunetik kontrolatutako gailu kutsatuen sarea</p>
           <span class="learn-more">EZAGUTU</span>
         </a>
         <a class="threat-card card-violet" href="detail.html?term=indar-gordineko-erasoa">
+          <span class="card-picto"><svg class="picto" aria-hidden="true"><use href="#i-indar-gordineko-erasoa" /></svg></span>
           <span class="card-number">09</span>
           <h3>Indar gordineko erasoa</h3><p>Pasahitzak banan-banan asmatzeko erasoa</p>
           <span class="learn-more">EZAGUTU</span>
@@ -145,16 +187,17 @@
           <p>Sare sozialetako mezu engainagarri batek malwarea zabaltzeko balio dezake; kutsatutako gailuak, berriz, botnet batean sar daitezke. Pasahitz bakarrak hainbat kontutan erabiltzeak arriskua handitzen du, erasotzaileak datu berak berrerabil baititzake.</p>
           <p class="extra-source">Iturriak: <a href="https://www.malwarebytes.com/botnet" target="_blank" rel="noopener noreferrer">Botnetak</a> · <a href="https://www.threatdown.com/glossary/what-is-a-brute-force-attack/" target="_blank" rel="noopener noreferrer">Indar gordineko erasoak</a></p>
         </article>
-      </div>
       <aside class="unit-reflection">
         <p class="eyebrow">02 / HAUSNARKETA</p>
         <h3>Zer dago zure kontrolpean?</h3>
         <p>Unitate honek erakusten du gailu baten arazoak beste pertsona edo zerbitzu askori eragin diezaiekeela, eta pasahitz sendoek kontu bakar bat baino gehiago babesten dutela. Zein babes-neurri da norberaren ardura, eta zeinetan behar da sare sozialaren edo zerbitzuaren laguntza?</p>
       </aside>
+      </div>
     </section>
 
-    <section class="threats section-wrap" id="hirugarren-unitatea" aria-labelledby="erasoak-title">
-      <div class="section-heading">
+    <section class="threats section-wrap unit-3" id="hirugarren-unitatea" aria-labelledby="erasoak-title">
+      <div class="section-heading unit-heading">
+        <svg class="picto unit-picto" aria-hidden="true"><use href="#i-mamuak" /></svg>
         <div>
           <p class="eyebrow">1. EBALUAZIOA / 03. UNITATEA</p>
           <h2 id="erasoak-title">Malwareak eta<br><span>eraso ospetsuak.</span></h2>
@@ -163,21 +206,25 @@
       </div>
       <div class="threat-grid">
         <a class="threat-card card-yellow" href="detail.html?term=mamuak">
+          <span class="card-picto"><svg class="picto" aria-hidden="true"><use href="#i-mamuak" /></svg></span>
           <span class="card-number">10</span>
           <h3>Mamuak</h3><p>Webgune kutsatu baten bidez abia daitekeen erasoa</p>
           <span class="learn-more">EZAGUTU</span>
         </a>
         <a class="threat-card card-lime" href="detail.html?term=harrak">
+          <span class="card-picto"><svg class="picto" aria-hidden="true"><use href="#i-harrak" /></svg></span>
           <span class="card-number">11</span>
           <h3>Harrak</h3><p>Sarean beren kabuz hedatzen den malwarea</p>
           <span class="learn-more">EZAGUTU</span>
         </a>
         <a class="threat-card card-coral" href="detail.html?term=notpetya">
+          <span class="card-picto"><svg class="picto" aria-hidden="true"><use href="#i-notpetya" /></svg></span>
           <span class="card-number">12</span>
           <h3>NotPetya</h3><p>Mundu osora zabaldu zen malware suntsitzailea</p>
           <span class="learn-more">EZAGUTU</span>
         </a>
         <a class="threat-card card-blue" href="detail.html?term=stuxnet">
+          <span class="card-picto"><svg class="picto" aria-hidden="true"><use href="#i-stuxnet" /></svg></span>
           <span class="card-number">13</span>
           <h3>Stuxnet</h3><p>Industria-sistemak kaltetu zituen harra</p>
           <span class="learn-more">EZAGUTU</span>
@@ -190,16 +237,17 @@
           <p>Harrak sareko ahultasunez baliatu eta ekipo batetik bestera pasa daitezke. Mamuak izeneko drive-by erasoetan, webgune arriskutsu batek nabigatzaileko ahuleziak aprobetxa ditzake malwarea gailura eramateko. NotPetya 2017an zabaldu zen malware suntsitzailea izan zen; Stuxnetek, berriz, industria-ekipoak kontrolatzen zituzten sistemak zituen helburu.</p>
           <p class="extra-source">Iturriak: <a href="https://www.malwarebytes.com/computer-worm" target="_blank" rel="noopener noreferrer">Harrak</a> · <a href="https://www.kaspersky.com/resource-center/definitions/drive-by-download" target="_blank" rel="noopener noreferrer">Kaspersky, drive-by erasoak</a> · <a href="https://www.microsoft.com/en-us/security/blog/2017/06/27/new-ransomware-old-techniques-petya-adds-worm-capabilities/" target="_blank" rel="noopener noreferrer">Microsoft Security Blog, NotPetya</a> · <a href="https://docs.broadcom.com/doc/security-response-w32-stuxnet-dossier-11-en" target="_blank" rel="noopener noreferrer">Symantec, Stuxnet dossier</a></p>
         </article>
-      </div>
       <aside class="unit-reflection">
         <p class="eyebrow">03 / HAUSNARKETA</p>
         <h3>Nola murriztu daiteke arriskua?</h3>
         <p>Hedapen-bideak eta helburuak ezagutzeak arrisku desberdinei aurrea hartzen laguntzen du. Zein neurri erabiliko zenuke lehenengo sareko harrei, drive-by erasoei edo malware suntsitzaileei aurre egiteko, eta zergatik?</p>
       </aside>
+      </div>
     </section>
 
-    <section class="threats section-wrap" id="bigarren-ebaluazioa" aria-labelledby="datu-babesa-title">
-      <div class="section-heading">
+    <section class="threats section-wrap unit-4" id="bigarren-ebaluazioa" aria-labelledby="datu-babesa-title">
+      <div class="section-heading unit-heading">
+        <svg class="picto unit-picto" aria-hidden="true"><use href="#i-konfidentzialtasuna" /></svg>
         <div>
           <p class="eyebrow">2. EBALUAZIOA / DATUEN BABESA</p>
           <h2 id="datu-babesa-title">Bost kontzeptu,<br><span>informazioaren babesean.</span></h2>
@@ -208,18 +256,23 @@
       </div>
       <div class="threat-grid">
         <a class="threat-card card-coral" href="detail.html?term=cookieak">
+          <span class="card-picto"><svg class="picto" aria-hidden="true"><use href="#i-cookieak" /></svg></span>
           <span class="card-number">14</span><h3>Cookieak</h3><p>Nabigatzailean gordetako fitxategi txikiak</p><span class="learn-more">EZAGUTU</span>
         </a>
         <a class="threat-card card-lime" href="detail.html?term=datu-pertsonalak">
+          <span class="card-picto"><svg class="picto" aria-hidden="true"><use href="#i-datu-pertsonalak" /></svg></span>
           <span class="card-number">15</span><h3>Datu pertsonalak</h3><p>Pertsona identifikatzeko informazioa</p><span class="learn-more">EZAGUTU</span>
         </a>
         <a class="threat-card card-blue" href="detail.html?term=datu-ihesa">
+          <span class="card-picto"><svg class="picto" aria-hidden="true"><use href="#i-datu-ihesa" /></svg></span>
           <span class="card-number">16</span><h3>Datu-ihesa</h3><p>Datuak baimenik gabe agerian uztea</p><span class="learn-more">EZAGUTU</span>
         </a>
         <a class="threat-card card-dark" href="detail.html?term=konfidentzialtasuna">
+          <span class="card-picto"><svg class="picto" aria-hidden="true"><use href="#i-konfidentzialtasuna" /></svg></span>
           <span class="card-number">17</span><h3>Konfidentzialtasuna</h3><p>Informazioa baimendutako pertsonentzat soilik</p><span class="learn-more">EZAGUTU</span>
         </a>
         <a class="threat-card card-yellow" href="detail.html?term=erabilgarritasuna">
+          <span class="card-picto"><svg class="picto" aria-hidden="true"><use href="#i-erabilgarritasuna" /></svg></span>
           <span class="card-number">18</span><h3>Erabilgarritasuna</h3><p>Sistema behar denean erabilgarri egotea</p><span class="learn-more">EZAGUTU</span>
         </a>
       </div>
@@ -230,12 +283,12 @@
           <p>Cookieek, datu pertsonalek eta datu-ihesak informazioa modu egoki eta legezkoan tratatzearen garrantzia erakusten dute. Konfidentzialtasunak datuak baimendutako pertsonengana soilik iristea ziurtatzen du; erabilgarritasunak, berriz, zerbitzua behar denean erabili ahal izatea.</p>
           <p class="extra-source">Iturriak: <a href="https://www.aepd.es/es/temas/cookies" target="_blank" rel="noopener noreferrer">AEPD, cookieak</a> · <a href="https://www.aepd.es/es/derechos-y-deberes/conozca-sus-derechos/datos-personales" target="_blank" rel="noopener noreferrer">AEPD, datu pertsonalak</a> · <a href="https://www.aepd.es/es/derechos-y-deberes/conozca-sus-derechos/violaciones-de-seguridad" target="_blank" rel="noopener noreferrer">AEPD, segurtasun-urraketak</a></p>
         </article>
-      </div>
       <aside class="unit-reflection">
         <p class="eyebrow">2. EBALUAZIOA / HAUSNARKETA</p>
         <h3>Datuak babesteko noren ardura da?</h3>
         <p>Kontzeptu bakoitza egoera erreal bati lotuta aztertu dugu. Zein neurri egokitu beharko lituzke cookieak kudeatzen dituen webgune batek, datuak galdu diren enpresa batek edo erabiltzaileei zerbitzua etenda dagoen negozio batek?</p>
       </aside>
+      </div>
     </section>
 
     <section class="photo-story section-wrap" aria-labelledby="photo-story-title">
@@ -265,7 +318,7 @@
 
     <section class="good-habits section-wrap" id="ohiturak">
       <div class="habits-panel">
-        <div><p class="eyebrow">05 / OINARRIZKO BABESA</p><h2>Segurtasuna<br><em>eguneroko ohitura da.</em></h2></div>
+        <div><p class="eyebrow">05 / OINARRIZKO BABESA</p><h2>Segurtasuna<br><em>eguneroko ohitura&nbsp;da.</em></h2></div>
         <div class="habit-list">
           <div class="habit"><strong>01</strong><span>Erabili pasahitz luze eta bakarrak.</span></div>
           <div class="habit"><strong>02</strong><span>Egiaztatu estekak sakatu aurretik.</span></div>
@@ -274,7 +327,7 @@
       </div>
     </section>
 
-    <section class="threats section-wrap" aria-labelledby="sources-title">
+    <section class="sources section-wrap" aria-labelledby="sources-title">
       <div class="section-heading">
         <div>
           <p class="eyebrow">06 / INFORMAZIO-ITURRIAK</p>

@@ -412,44 +412,93 @@ const threats = {
   }
 };
 
+// Pictograms, one per stop: <use href="#i-KEY">.
+const pictograms = {
+  'phisinga': '<path d="M12 8h40v26H12z"/><path d="m12 10 20 14 20-14"/><path d="M32 34v14a9 9 0 0 1-18 0v-5l-6 7"/>',
+  'biren-erasoa': '<path class="f" d="M12 28h40v30H12z"/><path d="M20 28v-8a12 12 0 0 1 24 0v8"/><path class="k" d="M21 43h.1M32 43h.1M43 43h.1"/>',
+  'troiarra': '<path class="f" d="M18 48c0-9 8-12 7-19l-9 6-7-6c3-9 8-16 16-19l3-7 5 7c15 4 19 20 18 38z"/><path d="M8 50h48"/><circle class="f" cx="17" cy="57" r="5"/><circle class="f" cx="47" cy="57" r="5"/><path class="k" d="M27 19h.1"/>',
+  'backdoorsak': '<path d="M14 56V6h36v50M4 56h10M50 56h10"/><path class="f" d="m14 6 22 8v48l-22-6z"/><path class="k" d="M29 36h.1"/>',
+  'spywarea': '<path d="M4 32q28-40 56 0-28 40-56 0z"/><circle class="f" cx="32" cy="32" r="10"/><path class="k" d="M35 29h.1"/>',
+  'stealerrak': '<path d="M28 48H6V8h48v20M6 19h48"/><path class="d" d="M16 33h.1M26 33h.1"/><path d="m34 34 22 22M56 38v18H38"/>',
+  'koobface': '<path d="M6 8h52v36H34L20 57V44H6z"/><path class="f" d="m26 17 15 9-15 9z"/>',
+  'botnet': '<path d="M32 32V10M32 32l21-7M32 32l13 19M32 32 19 51M32 32l-21-7"/><circle class="f" cx="32" cy="32" r="9"/><g class="f"><circle cx="32" cy="9" r="5"/><circle cx="54" cy="25" r="5"/><circle cx="46" cy="52" r="5"/><circle cx="18" cy="52" r="5"/><circle cx="10" cy="25" r="5"/></g>',
+  'indar-gordineko-erasoa': '<path d="M4 21h56v22H4z"/><path class="d" d="M15 32h.1M27 32h.1"/><path d="M38 38h12"/><path d="m8 12 7-7 7 7M26 12l7-7 7 7M42 52l7 7 7-7M24 52l7 7 7-7"/>',
+  'mamuak': '<path class="f" d="M10 58V28a22 22 0 0 1 44 0v30l-7-7-8 7-7-7-7 7-8-7z"/><path class="k" d="M24 28h.1M40 28h.1"/>',
+  'harrak': '<path class="w" d="M8 50c10 4 14-4 14-14s4-18 11-14 2 26 11 26 10-14 9-26"/><path class="k" d="M53 19h.1"/>',
+  'notpetya': '<path d="M5 8h54v38H5zM20 58h24M32 46v12"/><path d="m36 8-9 13 11 6-12 19"/>',
+  'stuxnet': '<circle class="g" cx="32" cy="32" r="25"/><circle cx="32" cy="32" r="18"/><circle class="f" cx="32" cy="32" r="6"/>',
+  'cookieak': '<path d="M34 6a26 26 0 1 0 24 24c-6 2-11-1-11-7-7 2-14-6-13-17z"/><path class="d" d="M22 24h.1M20 40h.1M35 33h.1M38 47h.1"/>',
+  'datu-pertsonalak': '<path d="M4 12h56v40H4z"/><circle class="f" cx="20" cy="26" r="6"/><path class="f" d="M10 44c0-11 20-11 20 0z"/><path d="M38 25h14M38 35h14"/>',
+  'datu-ihesa': '<path d="M10 11v22c0 9 44 9 44 0V11"/><ellipse cx="32" cy="11" rx="22" ry="7"/><path d="M10 22c0 9 44 9 44 0"/><path class="f" d="M32 45s7 8 7 12a7 7 0 0 1-14 0c0-4 7-12 7-12z"/>',
+  'konfidentzialtasuna': '<path d="M32 4 8 13v17c0 15 10 25 24 30 14-5 24-15 24-30V13z"/><circle class="f" cx="32" cy="27" r="6"/><path class="f" d="m29 29-3 14h12l-3-14z"/>',
+  'erabilgarritasuna': '<path d="M54 22a25 25 0 1 0 3 12"/><path d="M57 8v15H42"/><path d="m21 32 9 9 15-17"/>'
+};
+document.body.insertAdjacentHTML('beforeend', `<svg width="0" height="0" style="position:absolute" aria-hidden="true">${Object.entries(pictograms).map(([id, shape]) => `<symbol id="i-${id}" viewBox="-3 -3 70 70">${shape}</symbol>`).join('')}</svg>`);
+
 const key = new URLSearchParams(window.location.search).get('term') || 'phisinga';
 const threat = threats[key] || threats.phisinga;
 const detail = document.querySelector('#detail-content');
 
+// Each unit is one line of the map; stops follow the order of index.html.
+const units = [
+  { id: 'unit-1', name: '1. ebaluazioa / 1. unitatea', stops: ['phisinga', 'biren-erasoa', 'troiarra', 'backdoorsak', 'spywarea', 'stealerrak'] },
+  { id: 'unit-2', name: '1. ebaluazioa / 2. unitatea', stops: ['koobface', 'botnet', 'indar-gordineko-erasoa'] },
+  { id: 'unit-3', name: '1. ebaluazioa / 3. unitatea', stops: ['mamuak', 'harrak', 'notpetya', 'stuxnet'] },
+  { id: 'unit-4', name: '2. ebaluazioa', stops: ['cookieak', 'datu-pertsonalak', 'datu-ihesa', 'konfidentzialtasuna', 'erabilgarritasuna'] }
+];
+
 if (detail) {
+  const currentKey = threats[key] ? key : 'phisinga';
+  const unit = units.find(({ stops }) => stops.includes(currentKey));
+  const list = items => items.map(item => `<li>${item}</li>`).join('');
+
   document.title = `${threat.name} | Segurtasun mapa`;
+  detail.classList.add(unit ? unit.id : 'unit-1');
+
+  const navLinks = document.querySelectorAll('.nav-threats > a');
+  navLinks.forEach((link, index) => link.classList.toggle('active', index === (unit?.id === 'unit-4' ? 1 : 0)));
+
   detail.innerHTML = `
-    <a class="back-link" href="index.html">MEHATXUEN MAPARA ITZULI</a>
-    <section class="detail-hero accent-${threat.color}">
-      <div class="detail-title"><p class="eyebrow">${threat.number} / ${threat.category}</p><h1>${threat.name}</h1><p>${threat.short}</p></div>
-      <div class="detail-case" aria-label="Adibidea"><div class="case-visual"><strong>${threat.caseYear}</strong><span>${threat.number}</span></div><p>ADIBIDEA</p><h2>${threat.caseTitle}</h2><span>${threat.caseText}</span>
+    <section class="detail-hero section-wrap">
+      ${pictograms[currentKey] ? `<svg class="picto hero-picto" aria-hidden="true"><use href="#i-${currentKey}" /></svg>` : ''}
+      <div class="detail-title">
+        <a class="back-link" href="index.html">MEHATXUEN MAPARA ITZULI</a>
+        <p class="eyebrow">${threat.number} / ${threat.category}</p><h1 style="--longest:${Math.max(...threat.name.split(/[ -]/).map(word => word.length))}">${threat.name}</h1><p>${threat.short}</p>
+      </div>
+      <figure class="definition-photo"><img src="${threat.image}" alt="${threat.imageAlt}" decoding="async"><figcaption>${threat.number} / ${threat.category} · Irudiaren jatorria egiaztatu behar da</figcaption></figure>
+    </section>
+    ${unit ? `<nav class="unit-stops section-wrap" aria-label="${unit.name}"><ol>${unit.stops.map(stop => `<li><a href="detail.html?term=${stop}"${stop === currentKey ? ' aria-current="page"' : ''}>${threats[stop].name}</a></li>`).join('')}</ol></nav>` : ''}
+    <section class="detail-grid section-wrap">
+      <article class="definition-block"><p class="eyebrow">ZER DA?</p><h2>Arriskua <em>ulertzen.</em></h2><p>${threat.definition}</p></article>
+      <aside class="detail-case" aria-label="Adibidea"><p class="eyebrow">ADIBIDEA</p>${/^\d+$/.test(threat.caseYear) ? `<strong class="case-year">${threat.caseYear}</strong>` : ''}<h2>${threat.caseTitle}</h2><p>${threat.caseText}</p>
         <nav class="example-sources" aria-label="Kontsultatutako informazio-iturria">
           <span>INFORMAZIO-ITURRIA</span>
           <a href="${threat.sourceUrl}" target="_blank" rel="noopener noreferrer">${threat.sourceLabel}</a>
         </nav>
-      </div>
+      </aside>
     </section>
-    <section class="detail-grid">
-      <article class="definition-block"><p class="eyebrow">ZER DA?</p><h2>Arriskua<br><em>ulertzen.</em></h2><p>${threat.definition}</p>
-        <section class="security-properties" aria-labelledby="security-properties-title">
-          <p class="eyebrow">EZAUGARRIAK</p>
-          <h3 id="security-properties-title">Zer ezaugarri kaltetzen ditu?</h3>
-          <p class="security-properties-note">Ondorioak erasoaren motaren eta erabilitako malwarearen araberakoak izan daitezke. Zerrendatutako ezaugarriak bakarrik hartzen dira urratutzat.</p>
-          <dl class="security-property-list">${threat.securityImpacts.map(impact => `<div><dt>${impact.name}</dt><dd>${impact.explanation}</dd></div>`).join('')}</dl>
-        </section>
-        <figure class="definition-photo"><img src="${threat.image}" alt="${threat.imageAlt}" loading="lazy" decoding="async"><figcaption>${threat.number} / ${threat.category} · Irudiaren jatorria egiaztatu behar da</figcaption></figure>
-      </article>
-      <div class="info-stack"><article class="info-card characteristics-card"><h3>Seinaleak</h3><ul class="dash-list">${threat.characteristics.map(item => `<li>${item}</li>`).join('')}</ul></article><article class="info-card"><h3>Nola funtzionatzen du?</h3><ul class="dash-list">${threat.works.map(item => `<li>${item}</li>`).join('')}</ul></article><article class="info-card signs-card"><h3>Nola antzeman?</h3><ul class="dash-list">${threat.signs.map(item => `<li>${item}</li>`).join('')}</ul></article></div>
+    <section class="info-stack section-wrap">
+      <article class="info-card"><h3>Seinaleak</h3><ul>${list(threat.characteristics)}</ul></article>
+      <article class="info-card works-card"><h3>Nola funtzionatzen du?</h3><ol>${list(threat.works)}</ol></article>
+      <article class="info-card"><h3>Nola antzeman?</h3><ul>${list(threat.signs)}</ul></article>
     </section>
-    <section class="protect-banner accent-${threat.color}"><div><p class="eyebrow">03 / ZURE TXANDA</p><h2>Nola aurre egin?</h2><p>${threat.protect}</p></div></section>
-    <section class="real-example-panel">
-      <h2>Horrela gerta daiteke.</h2>
-      <p>${threat.realExample}</p>
+    <section class="security-properties section-wrap" aria-labelledby="security-properties-title">
+      <div><p class="eyebrow">EZAUGARRIAK</p>
+        <h2 id="security-properties-title">Zer ezaugarri kaltetzen ditu?</h2>
+        <p class="security-properties-note">Ondorioak erasoaren motaren eta erabilitako malwarearen araberakoak izan daitezke. Zerrendatutako ezaugarriak bakarrik hartzen dira urratutzat.</p></div>
+      <dl class="security-property-list">${threat.securityImpacts.map(impact => `<div><dt>${impact.name}</dt><dd>${impact.explanation}</dd></div>`).join('')}</dl>
+    </section>
+    <section class="action-band section-wrap">
+      <div class="protect-banner"><p class="eyebrow">03 / ZURE TXANDA</p><h2>Nola aurre egin?</h2><p>${threat.protect}</p></div>
+      <div class="real-example-panel"><h2>Horrela gerta daiteke.</h2><p>${threat.realExample}</p></div>
     </section>
   `;
-}
 
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // On phones the line scrolls sideways: bring the current stop into view.
+  const stops = detail.querySelector('.unit-stops ol');
+  const current = stops?.querySelector('[aria-current]');
+  if (current) stops.scrollLeft = current.parentElement.offsetLeft - stops.offsetLeft - 24;
+}
 
 const fullscreenButton = document.querySelector('#fullscreen-toggle');
 
@@ -488,18 +537,49 @@ if (fullscreenButton) {
   }
 }
 
-if (!reducedMotion) {
-  let animationFrame;
+// Home: the board under the title announces one stop of the map at a time.
+const board = document.querySelector('#board');
 
-  window.addEventListener('pointermove', (event) => {
-    cancelAnimationFrame(animationFrame);
-    animationFrame = requestAnimationFrame(() => {
-      document.documentElement.style.setProperty('--pointer-x', `${event.clientX}px`);
-      document.documentElement.style.setProperty('--pointer-y', `${event.clientY}px`);
-    });
-  }, { passive: true });
+if (board) {
+  const mapStops = [...document.querySelectorAll('.map-stop')];
+  const cards = new Map([...document.querySelectorAll('.threat-card')].map(card => [card.getAttribute('href'), card]));
+  let index = 0;
 
-  window.addEventListener('scroll', () => {
-    document.documentElement.style.setProperty('--scroll-depth', `${window.scrollY}px`);
-  }, { passive: true });
+  const announce = (next) => {
+    mapStops[index].classList.remove('is-current');
+    index = next;
+    const stop = mapStops[index];
+    const href = stop.getAttribute('href');
+    const card = cards.get(href);
+
+    stop.classList.add('is-current');
+    board.href = href;
+    board.className = `board ${stop.classList[1]}`;
+    board.querySelector('use').setAttribute('href', card.querySelector('use').getAttribute('href'));
+    board.querySelector('.board-number').textContent = card.querySelector('.card-number').textContent;
+    board.querySelector('strong').textContent = card.querySelector('h3').textContent;
+    board.querySelector('.board-short').textContent = card.querySelector('p').textContent;
+  };
+
+  announce(0);
+
+  // It changes by itself until the visitor takes over.
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const timer = reducedMotion ? 0 : setInterval(() => announce((index + 1) % mapStops.length), 3500);
+  board.addEventListener('pointerenter', () => clearInterval(timer));
+  board.addEventListener('focus', () => clearInterval(timer));
+  mapStops.forEach((stop, i) => ['pointerenter', 'focus'].forEach(type => stop.addEventListener(type, () => {
+    clearInterval(timer);
+    announce(i);
+  })));
+
+  // The header marks the part of the page being read.
+  const links = [...document.querySelectorAll('.nav-threats > a, .top-nav > a')];
+  const targets = links.map(link => document.querySelector(link.getAttribute('href')));
+  const markSection = () => {
+    const passed = targets.filter(target => target.getBoundingClientRect().top < window.innerHeight / 2).length;
+    links.forEach((link, i) => link.classList.toggle('active', i === Math.max(0, passed - 1)));
+  };
+  window.addEventListener('scroll', markSection, { passive: true });
+  markSection();
 }
